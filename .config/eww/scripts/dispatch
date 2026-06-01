@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-hyprctl dispatch workspace "$1"
+cmd=$(printf 'hl.dsp.focus({ workspace = %d })' "$1")
+hyprctl dispatch $cmd
 
 # activemonitor=$(hyprctl monitors -j | jq '.[] | select(.focused == true).id')
 # passivemonitor=$(hyprctl monitors -j | jq '.[] | select(.focused == false).id')
@@ -11,4 +12,4 @@ hyprctl dispatch workspace "$1"
 # [[ $1 -eq $passivews ]] && [[ $passivemonitor != "$activemonitor" ]] && (hyprctl dispatch swapactiveworkspaces "$activemonitor $passivemonitor")
 # hyprctl dispatch moveworkspacetomonitor "$1 $activemonitor"
 # hyprctl dispatch focusmonitor "$activemonitor"
-# hyprctl dispatch workspace "$1"
+# hyprctl dispatch $cmd

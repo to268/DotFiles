@@ -2,7 +2,7 @@ hl.env("XCURSOR_SIZE", "14")
 -- hl.env("HYPRCURSOR_SIZE", "14")
 -- hl.env("HYPRCURSOR_THEME","Bibata-Modern-Ice")
 
--- hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
+hl.env("AQ_DRM_DEVICES", "/dev/dri/card2:/dev/dri/card1")
 hl.env("AQ_FORCE_LINEAR_BLIT", "0")
 
 -- hl.env("GBM_BACKEND", "nvidia-drm")

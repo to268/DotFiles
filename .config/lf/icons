@@ -319,6 +319,7 @@ Vagrantfile             
 *.esd   📦
 
 # image formats (extensions from dircolors defaults)
+*.dng   🖼
 *.jpg   🖼
 *.jpeg  🖼
 *.mjpg  🖼

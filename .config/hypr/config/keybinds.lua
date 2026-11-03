@@ -62,8 +62,8 @@ hl.bind(mainMod .. " + ALT + up",       hl.dsp.window.swap({ direction = "u" }))
 hl.bind(mainMod .. " + ALT + right",    hl.dsp.window.swap({ direction = "r" }))
 
 hl.bind(mainMod .. " + SHIFT + H", hl.dsp.layout("mfact -0.05"))
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("swapprev"))
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.layout("swapnext"))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("swapnext"))
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.layout("swapprev"))
 hl.bind(mainMod .. " + SHIFT + L", hl.dsp.layout("mfact +0.05"))
 
 hl.bind(mainMod .. " + SPACE", hl.dsp.layout("swapwithmaster master"))

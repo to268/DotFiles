@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+# This script let's you select an internet radio based on a playlist. Uses fzf and mpv.
+
+set -euo pipefail
+
+playlist="${XDG_CONFIG_HOME:-$HOME/.config}/radios.m3u"
+
+if [[ ! -f "$playlist" ]]; then
+    printf 'Playlist not found: %s\n' "$playlist" >&2
+    exit 1
+fi
+
+url="$(
+    awk '
+        /^#EXTINF/ {
+            name = $0
+            sub(/^#EXTINF:[^,]*,/, "", name)
+
+            # Read the next non-comment, non-empty line as the URL.
+            while (getline line > 0) {
+                if (line !~ /^[[:space:]]*#/ && line !~ /^[[:space:]]*$/) {
+                    print name "\t" line
+                    break
+                }
+            }
+        }
+    ' "$playlist" |
+    fzf --delimiter=$'\t' --with-shell=bash --prompt='Radio: ' |
+    cut -f2-
+)"
+
+if [[ -n "$url" ]]; then
+    exec mpv "$url"
+fi

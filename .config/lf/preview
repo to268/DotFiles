@@ -4,7 +4,7 @@ file="$1"
 type=$(file --dereference --brief --mime-type "$1")
 label_type=$(file --brief "$1")
 
-declare -A cernsor_array=( [$HOME/.arcrc]=1  [$HOME/.irssi/config]=1 [$HOME/.config/gh/hosts.yml]=1)
+declare -A cernsor_array=( [$HOME/.arcrc]=1  [$HOME/.config/irssi/config]=1 [$HOME/.config/gh/hosts.yml]=1)
 
 censor(){
     if [[ -n "${cernsor_array[$file]}" ]]
@@ -20,7 +20,7 @@ censor(){
     fi
 
     case "$label_type" in
-        "OpenSSH private key") echo "🛑 Preview censored 🛑";;
+        "OpenSSH private key"*) echo "🛑 Preview censored 🛑";;
         *) get_mime;;
     esac
 }

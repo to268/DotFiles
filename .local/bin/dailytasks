@@ -90,4 +90,4 @@ git_bare_repos_update
 rustup_update
 
 # Builds
-build_neovim
+build_limine
